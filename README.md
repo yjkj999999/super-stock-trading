@@ -42,8 +42,9 @@
    ```bash
    python -m venv ~/.claude/stock-skills-venv
    source ~/.claude/stock-skills-venv/bin/activate
-   pip install akshare tushare pywind pandas numpy
+   pip install "akshare" "tushare" "pandas" "numpy"   # 建议先锁定为您验证过的具体版本号
    ```
+   > 安全提示：请将依赖固定到您验证过的版本（`pip freeze > requirements.txt`）后再批量安装；Wind 终端用户请另行安装其官方 SDK。
 
 3. **注册 Skill 到 Agent 平台**
    将本目录作为 Skill 包路径注册到支持 agentskills.io 规范的智能体平台（如 Claude / ClawHub）。平台会读取根目录 `SKILL.md` 作为入口。
@@ -53,6 +54,8 @@
 
 5. **（可选）一键安装脚本**
    ```bash
+   # 执行前请先人工审查脚本内容（安全实践：先审查、后执行）
+   less scripts/install.sh
    bash scripts/install.sh   # 交互式生成 config.json 并安装依赖
    ```
 
